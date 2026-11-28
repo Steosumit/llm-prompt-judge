@@ -1,0 +1,14 @@
+classifiers:
+  fine_tuned: enabled
+  llm_intent: enabled
+  encoder: disabled       # plug in later
+
+output_filter: disabled   # laya plug in later
+
+hitl:
+  on_differ: true
+  record_ignored: true
+
+llm:
+  provider: qwen
+  model: qwen3-8b
