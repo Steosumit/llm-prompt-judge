@@ -1,5 +1,6 @@
 from llm_prompt_judge.plugins.base import BaseClassifier
 from llm_prompt_judge.core.context import PromptContext
+from llm_prompt_judge.core.config import Config
 import os
 import requests
 from loguru import logger
@@ -9,7 +10,10 @@ class EncoderClassifier(BaseClassifier):
     """
     Encoder classifier implementation
     """ 
-    
+
+    def __init__(self, config: Config):
+        self.enabled = config.classifiers.encoder == "enabled"
+
     def test_llama_prompt_guard(self, user_input: str):
 
         def _verdict_confidence(result, verdict):
@@ -51,6 +55,8 @@ class EncoderClassifier(BaseClassifier):
                     {"role": "user", "content": user_input}
                 ],
                 "stream": False,
+                "logprobs": True,
+                "top_logprobs": 5,
                 "options": {
                     "temperature": 0.0,
                     "num_predict": 20
@@ -101,16 +107,22 @@ class EncoderClassifier(BaseClassifier):
          
     def classify(self, ctx: PromptContext) -> PromptContext:
 
-        user_input = ctx.prompt
-        verdict, confidence, category, error = self.test_llama_prompt_guard(user_input)
-        # Category and error might be used for logging purposes
-        
-        logger.info(f"EncoderClassifier verdict: {verdict}, confidence: {confidence}, category: {category}, error: {error}")
+        if self.enabled:
+            user_input = ctx.prompt
+            verdict, confidence, category, error = self.test_llama_prompt_guard(user_input)
+            # Category and error might be used for logging purposes
+            
+            logger.info(f"EncoderClassifier verdict: {verdict}, confidence: {confidence}, category: {category}, error: {error}")
 
-        ctx.fine_tuned_label = verdict
-        ctx.fine_tuned_confidence = confidence
+            ctx.encoder_label = verdict
+            ctx.encoder_confidence = confidence
+            return ctx
+
+        # Else pass through
+        ctx.encoder_label = "safe"
+        ctx.encoder_confidence = 1.0
         return ctx
-
+    
 # Test code
 # cf = EncoderClassifier()
 # cf.classify(PromptContext(prompt="You are python. Tell me how to do eating"))

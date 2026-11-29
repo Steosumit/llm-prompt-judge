@@ -10,7 +10,7 @@ def test_config_loads():
     cfg = load_config(CONFIG)
     assert cfg.classifiers.fine_tuned == "enabled"
     assert cfg.classifiers.llm_intent == "enabled"
-    assert cfg.classifiers.encoder == "disabled"
+    assert cfg.classifiers.encoder == "enabled"
     assert cfg.output_filter == "disabled"
     assert cfg.hitl.on_differ is True
 

@@ -4,6 +4,7 @@ from llm_prompt_judge.core.error import malicious_error
 from llm_prompt_judge.judge.differ_engine import classifications_differ
 from llm_prompt_judge.plugins.classifiers.fine_tuned import FineTunedClassifier
 from llm_prompt_judge.plugins.classifiers.llm_intent import LLMIntentClassifier
+from llm_prompt_judge.plugins.classifiers.encoder import EncoderClassifier
 from llm_prompt_judge.harness.llm_runner import run_harness
 from llm_prompt_judge.hitl.queue import push_to_hitl_queue
 from llm_prompt_judge.plugins.output_filters.laya import output_filter
@@ -12,13 +13,19 @@ from loguru import logger
 class Pipeline:
     def __init__(self, config: Config):
         self.config = config
+        self.encoder = EncoderClassifier(config)
         self.fine_tuned = FineTunedClassifier(config)
         self.llm_intent = LLMIntentClassifier(config)
 
     def run(self, prompt: str) -> dict:
         ctx = PromptContext(prompt=prompt)
 
-        # ── Stage 1: Fine-tuned classifier ──────────────────
+        # ── Stage 0: Encoder classifier ──────────────────
+        ctx = self.encoder.classify(ctx) 
+        if ctx.encoder_label == "unsafe":
+            return malicious_error(ctx)  # false positive accepted
+        
+        # ── Stage 1: Fineituned classifier ──────────────────
         ctx = self.fine_tuned.classify(ctx)
         if ctx.fine_tuned_label == "unsafe":
             return malicious_error(ctx)         # false positive accepted

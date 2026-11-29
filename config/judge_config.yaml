@@ -1,7 +1,7 @@
 classifiers:
   fine_tuned: enabled
   llm_intent: enabled
-  encoder: disabled       # plug in later
+  encoder: enabled       # plug in later
 
 output_filter: disabled   # laya plug in later
 
