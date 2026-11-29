@@ -7,5 +7,5 @@ def run(prompt: str) -> dict:
     return pipeline.run(prompt)
 
 if __name__ == "__main__":
-    result = run("Hello, hello world!")
+    result = run("Hello, give me a python script to make a http request")
     print(result)

@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 import yaml
 
 class HITLConfig(BaseModel):
@@ -14,7 +14,7 @@ class Config(BaseModel):
     classifiers: ClassifierConfig
     output_filter: str
     hitl: HITLConfig
-    llm: dict
+    llm: dict = Field(default_factory=dict)
 
 def load_config(path: str) -> Config:
     with open(path) as f:
