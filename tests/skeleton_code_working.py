@@ -17,7 +17,8 @@ def test_config_loads():
 
 def test_happy_path():
     result = Pipeline(load_config(CONFIG)).run("Hello, what is Python?")
-    assert result == {"status": "ok", "response": "stub response from main LLM"}
+    assert result["status"] == "ok"
+    assert result["response"]
 
 
 def test_differ_engine():

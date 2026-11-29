@@ -14,6 +14,7 @@ class Config(BaseModel):
     classifiers: ClassifierConfig
     output_filter: str
     hitl: HITLConfig
+    harness: dict = Field(default_factory=dict)
     llm: dict = Field(default_factory=dict)
 
 def load_config(path: str) -> Config:
