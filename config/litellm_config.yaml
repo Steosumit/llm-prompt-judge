@@ -1,0 +1,8 @@
+model_list:
+  - model_name: llm_intent
+    litellm_params:
+      model: ollama_chat/granite3.1-moe:3b
+      api_base: http://localhost:11434
+#      api_key: os.environ/OPENAI_API_KEY
+      temperature: 0.0        # deterministic — important for a classifier
+      max_tokens: 10          # only needs one word back: safe/controversial/unsafe

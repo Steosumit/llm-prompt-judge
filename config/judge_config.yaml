@@ -9,6 +9,6 @@ hitl:
   on_differ: true
   record_ignored: true
 
-llm:
-  provider: qwen
-  model: qwen3-8b
+# llm:
+#   provider: qwen
+#   model: qwen3-8b
