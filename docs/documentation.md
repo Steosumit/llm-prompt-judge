@@ -25,3 +25,18 @@ src/the-judge/
     └── harness/
         └── llm_runner.py  : out post connection the harness where prompt is sent
 ```
+
+# Test the whole code end to end
+
+## Start the ollama prompt guard server
+
+```
+z tmc_chatbot_securing_ai (using zoxide, this is for personal setup only)
+docker compose up -d ollama
+```
+
+## Run the pipeline from main.py
+
+```bash
+uv run python -m llm_prompt_judge.main
+```
